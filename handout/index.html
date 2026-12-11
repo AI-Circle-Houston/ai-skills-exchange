@@ -221,9 +221,10 @@ html:not(.js) .drawer .x{display:none}
   <div class="th"><h2>Your task</h2><span class="chip m-turn">Your turn</span><span class="chip slides">Deck slides 2, 4</span></div>
   <div class="cols">
   <div>
-    <p class="lede">Answer as if you were teaching a new teammate. Your prompt builds on the right as you type.</p>
+    <p class="lede">Answer as if you were teaching a new teammate. Your prompt builds as you type, beside your answers (below them on a phone).</p>
+    <p class="small">No task in mind? Tap <b>Use the example</b>, or start from one of the <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples" target="_blank" rel="noopener">example skills</a>.</p>
     <label class="fill">Task <small>What people ask for</small><input id="f-task" data-k="task" type="text"></label>
-    <label class="fill">How people ask for it <small>The words they actually use</small><input id="f-request" data-k="request" type="text"></label>
+    <label class="fill">How people ask for it <small>When it comes up, in the words people actually use</small><input id="f-request" data-k="request" type="text"></label>
     <label class="fill">Input <small>What you start with</small><input id="f-input" data-k="input" type="text"></label>
     <label class="fill">Method <small>The steps you follow</small><textarea id="f-steps" data-k="steps"></textarea></label>
     <label class="fill">Exception <small>The case you usually have to explain</small><input id="f-exception" data-k="exception" type="text"></label>
@@ -299,6 +300,11 @@ html:not(.js) .drawer .x{display:none}
     <p class="lede">Watch it built in Claude, then try your own. This is the prompt you built and refined on step 2. <a href="#task">Edit it there</a>.</p>
     <div class="prompt"><div class="ph"><span>Skill creator prompt <em>· any chat tool</em></span><button class="copy" type="button" data-for="p1">Copy</button></div><pre id="p1"></pre></div>
     <div class="card coral"><p><b>Before you save:</b> read the instructions it wrote. Find your exception. If it's missing or wrong, fix that line.</p></div>
+    <details><summary>Using the SKILL.md draft from step 2 instead?</summary>
+      <p>Save it as <code>SKILL.md</code> inside a folder with the same name as the <code>name:</code> line, for example <code>weekly-recap/SKILL.md</code>. Then:</p>
+      <p><b>Claude:</b> zip the <i>folder</i> (not just the file) and upload it in Customize → Skills.<br><b>ChatGPT:</b> Plugins → Skills → Add → Upload from your computer.<br><b>Gemini:</b> Customize → Skills, upload the folder.</p>
+      <p class="small"><a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/blob/main/guides/05-portability.md" target="_blank" rel="noopener">One skill, every tool</a></p>
+    </details>
   </div>
   <div>
     <p class="k">Where to start</p>
@@ -307,7 +313,7 @@ html:not(.js) .drawer .x{display:none}
       <tbody>
       <tr><td><b>Claude</b></td><td>Skill Creator (Plugins)</td><td>Describe the workflow. Save or download the skill ZIP.</td></tr>
       <tr><td><b>ChatGPT</b></td><td>Plugins → Skills → Add → Create with chat</td><td>Or ask "Create a reusable skill…". Install when prompted.</td></tr>
-      <tr><td><b>Gemini</b></td><td>Customize → Skills → Create</td><td>Describe it and save.</td></tr>
+      <tr><td><b>Gemini</b></td><td>Customize → Skills → Create</td><td>Describe it and save. Your old Gems move here too.</td></tr>
       </tbody>
     </table>
     <p class="small">Menus change often. If one has moved, look for the same words nearby, or use the official guides on the last step.</p>
@@ -384,6 +390,7 @@ html:not(.js) .drawer .x{display:none}
   <div class="cols">
   <div>
     <p class="lede">Pick a small piece of software work you repeat. Three rules: name the task, reference the project files, define a check.</p>
+    <p class="small">Need a starting point? See <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples/pr-description" target="_blank" rel="noopener">pr-description</a> and <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples/changelog-from-commits" target="_blank" rel="noopener">changelog-from-commits</a>.</p>
     <label class="fill">Coding task<input data-k="ctask" type="text"></label>
     <label class="fill">Skill name <small>lowercase-with-dashes</small><input data-k="cname" type="text"></label>
     <label class="fill">When does it come up?<input data-k="cwhen" type="text"></label>
@@ -449,6 +456,7 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
       <p class="k">Example</p>
       <p><b>Turning a researched ticket into a spec.</b> The research is already done, and the spec follows the same template every time. That repeatable step is a skill candidate.</p>
       <p>Approving the change stays with a person.</p>
+      <p><a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples/ticket-to-spec" target="_blank" rel="noopener">See it as a skill: ticket-to-spec</a>, with the spec template in <code>references/</code>.</p>
     </div>
   </div>
   </div>
@@ -475,7 +483,7 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
       <li><b>Pick</b> a recurring task.</li>
       <li><b>Capture</b> a rule you usually repeat.</li>
       <li><b>Try it</b> on a fresh input.</li>
-      <li><b>Share</b> what happened in WhatsApp.</li>
+      <li><b>Share</b> it in WhatsApp or the AI Skills Exchange.</li>
     </ol>
     <div class="card coral"><p><b>Post in the WhatsApp group:</b> a result, or a link to a skill you'd recommend.</p><p><b>Share it with everyone:</b> <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/issues/new?template=submit-a-skill.yml" target="_blank" rel="noopener">submit your skill</a> or <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/issues/new?template=recommend-a-skill.yml" target="_blank" rel="noopener">recommend one</a>.</p></div>
     <p class="k">Ready-made skills</p>
@@ -496,6 +504,7 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
   <div class="in">
     <div class="dh"><h2 id="stuck-h">Stuck?</h2><button type="button" class="x">Close</button></div>
     <details><summary>I can't think of a task</summary><p>Use the example on step 2. Or think of something you explain to a new teammate more than once: a weekly report, an email reply, a checklist.</p></details>
+    <details><summary>I don't have a code project for the coding part</summary><p>Watch the demo, then try a coding example skill at home, such as <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples/pr-description" target="_blank" rel="noopener">pr-description</a>.</p></details>
     <details><summary>My task is too big</summary><p>Ask: which single step would I want to reuse? Make that the skill.</p></details>
     <details><summary>I can't find Skill Creator or the Skills menu</summary><p>Menus move. Ask the chat directly: "Create a reusable skill for this workflow." Or check the official guide for your tool on the last step.</p></details>
     <details><summary>The skill left out my exception</summary><p>Reply: "Add this to the instructions: when [exception], do [action]." Then read it again before saving.</p></details>
