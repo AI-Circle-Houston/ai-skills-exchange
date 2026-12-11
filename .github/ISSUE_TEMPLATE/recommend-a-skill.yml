@@ -1,0 +1,37 @@
+name: Recommend a skill
+description: Point the circle to a skill or skill collection someone else made.
+title: "Recommend: "
+labels: ["recommendation"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill or collection name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you use it for, and why do you like it?
+    validations:
+      required: true
+  - type: dropdown
+    id: tools
+    attributes:
+      label: Works in
+      multiple: true
+      options:
+        - Claude
+        - ChatGPT
+        - Gemini
+        - Claude Code
+        - Codex CLI
+        - Gemini CLI
+        - Other

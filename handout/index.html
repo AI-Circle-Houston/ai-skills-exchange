@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 32: Build Your First AI Skill</title>
+<meta name="claude:search" content="An interactive step-by-step participant handout for an AI meetup session on building reusable AI skills. Learners fill in a task worksheet that writes their skill-creator prompts live, take short tap-to-answer quizzes, tick test checklists and log recommended skills. It looks like a guided course player with a numbered step rail, Back and Next buttons, copy buttons and a help drawer.">
+<style>
+/* VOICE: practical workshop companion. IDEA: Session 7 course player. PICTURE: the live prompt the learner builds.
+   COLOUR: AI Circle deep purple ink, coral accent, pale lavender cards. TYPE: system sans. LAYOUT: step rail + one panel at a time. */
+:root{color-scheme:light;--ink:#2B2160;--cream:#F8F6FC;--teal:#5B44A8;--coral:#E8714F;--peach:#F6B98F;--mint:#EFEAFC;--pale:#DCD4F0;--slate:#5E5A75;--good:#1E7A4F;--bad:#B4472F;--hdr:52px;--ftr:60px;--rail:236px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header.top{height:var(--hdr);background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px}
+header.top .ttl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .ttl span{color:var(--peach);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.prog{flex:1;min-width:60px;height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--peach);transition:width .25s}
+.count{font-size:13px;color:#D6CFEE;white-space:nowrap}
+.help{flex:none;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:34px}
+.app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);height:calc(100vh - var(--hdr));height:calc(100dvh - var(--hdr))}
+nav.rail{border-right:1px solid var(--pale);background:#fff;overflow-y:auto;padding:10px 8px}
+nav.rail button{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:6px 8px;color:var(--ink);font-size:14px;line-height:1.25;margin:1px 0}
+nav.rail button:hover{background:var(--mint)}
+nav.rail button[aria-selected="true"]{background:var(--ink);color:#fff}
+nav.rail .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--mint);color:var(--teal)}
+nav.rail button[aria-selected="true"] .num{background:var(--coral);color:#fff}
+nav.rail button.done .num{background:var(--good);color:#fff}
+nav.rail button.done .num b{display:none}
+nav.rail button.done .num::after{content:"✓"}
+nav.rail .lbl small{display:block;font-size:11px;color:var(--slate);letter-spacing:.04em}
+nav.rail button[aria-selected="true"] .lbl small{color:var(--peach)}
+main{display:flex;flex-direction:column;min-height:0}
+.panels{flex:1;min-height:0;overflow-y:auto}
+section.tab{padding:16px 24px 18px;max-width:1240px}
+.js section.tab[hidden]{display:none}
+.th{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.th h2{font-size:24px;line-height:1.2;margin:0}
+.chip{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--mint);color:var(--teal)}
+.chip.m-turn{background:var(--coral);color:#fff}.chip.m-demo{background:var(--ink);color:#fff}.chip.m-quiz{background:#FDE5DF;color:#A8432F}
+.chip.slides{background:#fff;border:1px solid var(--pale);color:var(--slate)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-bottom:12px}
+.lede{color:var(--slate);margin:0 0 10px}
+.small{font-size:14px;color:var(--slate);margin:8px 0}
+.k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.card{background:#fff;border:1px solid var(--pale);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.card.mint{background:var(--mint)}
+.card.coral{background:#FDECE7;border-color:#F6C9BD}
+.card.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.ink a{color:var(--peach)}
+.card p{margin:6px 0}.card p:first-child{margin-top:0}.card p:last-child{margin-bottom:0}
+.card h3{margin:8px 0 4px;font-size:18px}
+.path{display:flex;flex-wrap:wrap;gap:6px}
+.path span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--pale);border-radius:12px;overflow:hidden;margin:0 0 10px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--pale);vertical-align:top}
+th{background:var(--mint);font-size:13px;letter-spacing:.04em}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--mint);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.prompt{background:var(--ink);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px 0}
+.ph span{color:var(--peach);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ph em{font-style:normal;color:#D6CFEE}
+pre{margin:0;padding:8px 14px 14px;color:#fff;white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre mark{background:rgba(246,185,143,.25);color:var(--peach);border-radius:3px;padding:0 2px}
+pre mark.set{background:none;color:#fff;padding:0}
+.copy{flex:none;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;min-height:32px}
+.copy.done{background:var(--good)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}
+.steps li{counter-increment:s;position:relative;padding:3px 0 3px 38px;margin:4px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.checks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--pale);border-radius:10px;padding:8px 12px}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--good)}
+.checks label{cursor:pointer}
+.checks li:has(input:checked){background:#EEF6F1;border-color:#BFDCCB}
+.checks li:has(input:checked) label{color:var(--slate)}
+.quiz{background:#fff;border:2px solid var(--peach);border-radius:14px;padding:10px 16px 8px;margin:0 0 10px}
+.quiz h3{margin:0 0 2px;font-size:18px}
+.qk{color:var(--coral);margin-right:8px}
+.quiz .qi{color:var(--slate);margin:0 0 8px;font-size:14px}
+.quiz ol{padding-left:20px;margin:0}
+.quiz li{margin:0 0 8px}
+.qrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.qq{margin:0;flex:1 1 220px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--mint);color:var(--ink);border:1px solid var(--pale);border-radius:999px;padding:4px 12px;min-height:34px;font-size:14px}
+.opt:hover{border-color:var(--teal)}
+.opt.right,.opt.on{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:#FBE3DD;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{font-size:14px;margin:4px 0 0}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{font-weight:700;color:var(--teal);margin:2px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--mint);color:var(--teal)}
+.tag.c{background:#FDE5DF;color:#A8432F}
+.fill{display:block;margin:8px 0;font-weight:600}
+.fill small{display:block;font-weight:400;color:var(--slate);font-size:13px}
+.fill input,.fill textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 inherit;font-family:inherit;padding:7px 10px;border:1px solid var(--pale);border-radius:8px;background:#fff;color:var(--ink)}
+.fill textarea{min-height:64px;resize:vertical}
+.btn{background:#fff;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px;margin:4px 6px 4px 0}
+.btn.solid{background:var(--teal);color:#fff}
+.nav{flex:none;height:var(--ftr);border-top:1px solid var(--pale);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px}
+.nav button{border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;min-height:40px}
+.prev{background:#fff;border:1px solid var(--pale);color:var(--ink)}
+.next{background:var(--coral);border:0;color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+.keys{font-size:12px;color:var(--slate)}
+.drawer{position:fixed;inset:0;background:rgba(43,33,96,.35);display:flex;justify-content:flex-end;z-index:10}
+.drawer[hidden]{display:none}
+.drawer .in{width:min(440px,100%);height:100%;background:var(--cream);overflow-y:auto;padding:16px 18px;box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+.drawer h2{margin:0;font-size:22px}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.drawer .x{background:#fff;border:1px solid var(--pale);border-radius:999px;padding:4px 14px;font-weight:700}
+details{background:#fff;border:1px solid var(--pale);border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 2px}
+footer.foot{font-size:12px;color:var(--slate);padding:0 24px 14px}
+html:not(.js) .app{display:block;height:auto}
+html:not(.js) nav.rail,html:not(.js) .nav,html:not(.js) .help,html:not(.js) .prog,html:not(.js) .count{display:none}
+html:not(.js) .drawer{position:static;display:block;background:none}
+html:not(.js) .drawer .in{width:auto;height:auto;box-shadow:none}
+html:not(.js) .drawer .x{display:none}
+@media (min-width:901px) and (max-height:800px){
+  :root{--hdr:46px;--ftr:54px}
+  body{font-size:15px}
+  section.tab{padding:12px 22px 14px}
+  .th h2{font-size:21px}
+  pre{font-size:13px;line-height:1.45}
+  .card{padding:10px 14px}
+  .opt{min-height:30px;padding:3px 11px;font-size:13.5px}
+  .checks li{padding:6px 10px}
+  nav.rail button{padding:5px 8px}
+}
+@media (max-width:900px){
+  :root{--rail:0px}
+  .app{display:block;height:auto}
+  nav.rail{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--pale);padding:8px 10px;scrollbar-width:none}
+  nav.rail button{grid-template-columns:22px auto;width:auto;flex:none;white-space:nowrap;padding:5px 10px 5px 6px;border:1px solid var(--pale)}
+  nav.rail .lbl small{display:none}
+  nav.rail .num{width:22px;height:22px}
+  .panels{overflow:visible}
+  section.tab{padding:14px 16px 16px}
+  .cols,.three{grid-template-columns:minmax(0,1fr)}
+  .nav{position:sticky;bottom:0;padding:0 16px}
+  .keys{display:none}
+  header.top .count{display:none}
+  .th h2{font-size:21px}
+}
+@media print{
+  header.top,nav.rail,.nav,.help,.copy,.btn{display:none!important}
+  .app{display:block;height:auto}.panels{overflow:visible}
+  section.tab[hidden]{display:block!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><span>Week 32</span>Build Your First AI Skill</div>
+  <div class="prog" aria-hidden="true"><i></i></div>
+  <div class="count" aria-live="polite"></div>
+  <button type="button" class="help" aria-haspopup="dialog" aria-controls="stuck">Stuck?</button>
+</header>
+<div class="app">
+  <nav class="rail" role="tablist" aria-label="Session steps" aria-orientation="vertical">
+    <button type="button" role="tab" id="tb-start" aria-controls="start" aria-selected="true" tabindex="0"><span class="num"><b>1</b></span><span class="lbl">Before you start<small>Set up</small></span></button>
+    <button type="button" role="tab" id="tb-task" aria-controls="task" aria-selected="false" tabindex="-1"><span class="num"><b>2</b></span><span class="lbl">Your task<small>Your turn</small></span></button>
+    <button type="button" role="tab" id="tb-skill" aria-controls="skill" aria-selected="false" tabindex="-1"><span class="num"><b>3</b></span><span class="lbl">What is a skill?<small>Watch + quiz</small></span></button>
+    <button type="button" role="tab" id="tb-build" aria-controls="build" aria-selected="false" tabindex="-1"><span class="num"><b>4</b></span><span class="lbl">Build it in chat<small>Live demo</small></span></button>
+    <button type="button" role="tab" id="tb-test" aria-controls="test" aria-selected="false" tabindex="-1"><span class="num"><b>5</b></span><span class="lbl">Reuse it on fresh work<small>Live demo</small></span></button>
+    <button type="button" role="tab" id="tb-agent" aria-controls="agent" aria-selected="false" tabindex="-1"><span class="num"><b>6</b></span><span class="lbl">Skill, agent, person<small>Discuss + quiz</small></span></button>
+    <button type="button" role="tab" id="tb-code" aria-controls="code" aria-selected="false" tabindex="-1"><span class="num"><b>7</b></span><span class="lbl">A coding skill<small>Live demo</small></span></button>
+    <button type="button" role="tab" id="tb-second" aria-controls="second" aria-selected="false" tabindex="-1"><span class="num"><b>8</b></span><span class="lbl">Another coding agent<small>Live demo</small></span></button>
+    <button type="button" role="tab" id="tb-factory" aria-controls="factory" aria-selected="false" tabindex="-1"><span class="num"><b>9</b></span><span class="lbl">Software factory<small>Discuss</small></span></button>
+    <button type="button" role="tab" id="tb-wrap" aria-controls="wrap" aria-selected="false" tabindex="-1"><span class="num"><b>10</b></span><span class="lbl">Exchange + wrap up<small>Share</small></span></button>
+  </nav>
+  <main>
+    <div class="panels">
+
+<section class="tab" id="start" role="tabpanel" aria-labelledby="tb-start" tabindex="-1">
+  <div class="th"><h2>Before you start</h2><span class="chip">Set up</span><span class="chip slides">Deck slide 1</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">Open what you'll use. You only need one chat tool; coders can add a coding tool.</p>
+    <ul class="checks">
+      <li><input type="checkbox" id="c1"><label for="c1"><b>A chat tool:</b> <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> or <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>, signed in.</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><b>Claude users:</b> enable Skill Creator from Plugins.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><b>Coders (optional):</b> Claude Code, Codex CLI or Gemini CLI, open in a project you can play in.</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><b>A task in mind:</b> something you do often enough to know a good result when you see one.</label></li>
+    </ul>
+  </div>
+  <div>
+    <div class="card ink">
+      <p class="k" style="color:var(--peach)">Today</p>
+      <p><b>Stop prompting. Start giving AI skills.</b> Turn a task you repeat into a skill you can reuse. We build one in a chat tool, reuse it in a second tool on a fresh input, then do the same for a coding task.</p>
+    </div>
+    <div class="card">
+      <p class="k">Today's path</p>
+      <p class="path"><span>Task</span><span>Build</span><span>Reuse</span><span>Agent?</span><span>Code</span><span>Share</span></p>
+      <p class="small">Guides, example skills and the community exchange: <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange" target="_blank" rel="noopener">AI Skills Exchange on GitHub</a>.</p>
+      <p class="small">What you type on this page stays in your browser only. Use <b>Next</b> at the bottom or the ← → keys to move.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="task" role="tabpanel" aria-labelledby="tb-task" tabindex="-1">
+  <div class="th"><h2>Your task</h2><span class="chip m-turn">Your turn</span><span class="chip slides">Deck slides 2–3</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">Answer as if you were teaching a new teammate. Your answers fill in the prompts on later steps.</p>
+    <label class="fill">Task <small>What people ask for</small><input id="f-task" data-k="task" type="text"></label>
+    <label class="fill">How people ask for it <small>The words they actually use</small><input id="f-request" data-k="request" type="text"></label>
+    <label class="fill">Input <small>What you start with</small><input id="f-input" data-k="input" type="text"></label>
+    <label class="fill">Method <small>The steps you follow</small><textarea id="f-steps" data-k="steps"></textarea></label>
+    <label class="fill">Exception <small>The case you usually have to explain</small><input id="f-exception" data-k="exception" type="text"></label>
+    <label class="fill">What to do then<input id="f-action" data-k="action" type="text"></label>
+    <label class="fill">Acceptance check <small>The first thing you check</small><input id="f-check" data-k="check" type="text"></label>
+    <button type="button" class="btn solid" id="use-ex">Use the example</button><button type="button" class="btn" id="clear-ex">Clear</button>
+  </div>
+  <div>
+    <div class="card mint">
+      <p class="k">The question that starts it</p>
+      <p><b>If someone did this for you tomorrow, what would you check first?</b> Write that down before you open any tool. It becomes your acceptance check.</p>
+    </div>
+    <div class="card">
+      <p class="k">Example: the weekly recap</p>
+      <table>
+        <tr><td><b>Task</b></td><td>Write the weekly AI Circle recap for WhatsApp</td></tr>
+        <tr><td><b>Input</b></td><td>Rough session notes</td></tr>
+        <tr><td><b>Method</b></td><td>One line on the topic, what we built, links, next week</td></tr>
+        <tr><td><b>Exception</b></td><td>A link or next week's topic is missing</td></tr>
+        <tr><td><b>Then</b></td><td>Write [NEED: what is missing] instead of guessing</td></tr>
+        <tr><td><b>Check</b></td><td>Readable on a phone; every link works</td></tr>
+      </table>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="skill" role="tabpanel" aria-labelledby="tb-skill" tabindex="-1">
+  <div class="th"><h2>What is a skill?</h2><span class="chip m-quiz">Watch + quiz</span><span class="chip slides">Deck slide 4</span></div>
+  <div class="cols">
+  <div>
+    <table>
+      <thead><tr><th>Part</th><th>What it contains</th><th>What it gives the tool</th></tr></thead>
+      <tbody>
+      <tr><td><b>1. Name and description</b></td><td>The task, in the words people use</td><td>When to use the skill</td></tr>
+      <tr><td><b>2. Instructions in SKILL.md</b></td><td>Your method</td><td>Steps, exceptions and output</td></tr>
+      <tr><td><b>3. Optional files</b></td><td>Anything extra</td><td>Examples, references or checks</td></tr>
+      </tbody>
+    </table>
+    <div class="card ink"><p><b>A skill packages a method you can apply to a fresh input.</b> A prompt asks once. A skill gets reused.</p></div>
+  </div>
+  <div>
+    <div class="quiz">
+      <h3><span class="qk">Quiz</span>Where does it go?</h3><p class="qi">Each line is from the recap skill. Tap the part it belongs in.</p>
+      <ol>
+        <li data-a="Description"><div class="qrow"><p class="qq">"Use when someone asks for this week's recap"</p><div class="opts"><button type="button" class="opt">Description</button><button type="button" class="opt">Instructions</button><button type="button" class="opt">Optional file</button></div></div><p class="fb" hidden data-why="It tells the tool when to pick the skill."></p></li>
+        <li data-a="Instructions"><div class="qrow"><p class="qq">"If a link is missing, write [NEED: link]"</p><div class="opts"><button type="button" class="opt">Description</button><button type="button" class="opt">Instructions</button><button type="button" class="opt">Optional file</button></div></div><p class="fb" hidden data-why="It's an exception inside the method."></p></li>
+        <li data-a="Optional file"><div class="qrow"><p class="qq">Last week's recap, as a sample</p><div class="opts"><button type="button" class="opt">Description</button><button type="button" class="opt">Instructions</button><button type="button" class="opt">Optional file</button></div></div><p class="fb" hidden data-why="An example the skill can look at."></p></li>
+        <li data-a="Instructions"><div class="qrow"><p class="qq">"Topic first, then what we built, then links"</p><div class="opts"><button type="button" class="opt">Description</button><button type="button" class="opt">Instructions</button><button type="button" class="opt">Optional file</button></div></div><p class="fb" hidden data-why="Those are the steps."></p></li>
+      </ol>
+      <p class="score" aria-live="polite"></p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="build" role="tabpanel" aria-labelledby="tb-build" tabindex="-1">
+  <div class="th"><h2>Build it in chat</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 5</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">Watch it built in Claude, then try your own. Your answers from step 2 are filled in. Orange text is still blank.</p>
+    <div class="prompt"><div class="ph"><span>Skill creator prompt <em>· any chat tool</em></span><button class="copy" type="button" data-for="p1">Copy</button></div><pre id="p1">Help me turn <mark data-v="task">[task]</mark> into a reusable skill. People ask for it by saying <mark data-v="request">[request]</mark>. I start with <mark data-v="input">[input]</mark> and follow <mark data-v="steps">[steps]</mark>. When <mark data-v="exception">[exception]</mark> happens, do <mark data-v="action">[action]</mark>. I accept the result when <mark data-v="check">[check]</mark>. Ask about anything unclear, then show me the instructions and help me save the skill.</pre></div>
+    <div class="card coral"><p><b>Before you save:</b> read the instructions it wrote. Find your exception. If it's missing or wrong, fix that line.</p></div>
+  </div>
+  <div>
+    <p class="k">Where to start</p>
+    <table>
+      <thead><tr><th>Tool</th><th>Where</th><th>Then</th></tr></thead>
+      <tbody>
+      <tr><td><b>Claude</b></td><td>Skill Creator (Plugins)</td><td>Describe the workflow. Save or download the skill ZIP.</td></tr>
+      <tr><td><b>ChatGPT</b></td><td>Plugins → Skills → Add → Create with chat</td><td>Or ask "Create a reusable skill…". Install when prompted.</td></tr>
+      <tr><td><b>Gemini</b></td><td>Customize → Skills → Create</td><td>Describe it and save.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Menus change often. If one has moved, look for the same words nearby, or use the official guides on the last step.</p>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="test" role="tabpanel" aria-labelledby="tb-test" tabindex="-1">
+  <div class="th"><h2>Reuse it on fresh work</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 6</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">In the room: the Claude skill ZIP goes into ChatGPT (Plugins → Skills → Add → Upload from your computer). For you: a fresh chat in any tool.</p>
+    <ol class="steps">
+      <li>Open a <b>fresh chat</b>.</li>
+      <li>Give it a <b>new input</b>.</li>
+      <li>Ask in your own words. <b>Don't name the skill.</b></li>
+    </ol>
+    <ul class="checks">
+      <li><input type="checkbox" id="t1"><label for="t1"><b>Did the tool select it?</b> Look for a skill-use indicator, if your tool shows one.</label></li>
+      <li><input type="checkbox" id="t2"><label for="t2"><b>Did it follow the method?</b> Find your exception in the output.</label></li>
+      <li><input type="checkbox" id="t3"><label for="t3"><b>Would you accept the result?</b> Check it against: <i data-v2="check">your acceptance check</i>.</label></li>
+      <li><input type="checkbox" id="t4"><label for="t4"><b>Stretch:</b> ask for something related but outside its scope. Did the tool leave the skill alone?</label></li>
+    </ul>
+  </div>
+  <div>
+    <p class="k">If it didn't work</p>
+    <table>
+      <thead><tr><th>What happened</th><th>Fix this</th></tr></thead>
+      <tbody>
+      <tr><td>The tool didn't use the skill</td><td>Select it directly to test the method. Then rewrite the <b>description</b> in the words people actually use.</td></tr>
+      <tr><td>It used the skill, but the result is wrong</td><td>Revise the <b>steps</b> or add an example. Retry on the same input.</td></tr>
+      <tr><td>No indicator shows</td><td>Judge the output. Selection stays unconfirmed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="agent" role="tabpanel" aria-labelledby="tb-agent" tabindex="-1">
+  <div class="th"><h2>Skill, agent, person</h2><span class="chip m-quiz">Discuss + quiz</span><span class="chip slides">Deck slides 7–8</span></div>
+  <div class="cols">
+  <div>
+    <div class="card mint"><p><b>Skill:</b> a reusable method. <b>Agent:</b> pursues a goal and can use skills. What if we gave it responsibility for the larger job?</p></div>
+    <table>
+      <thead><tr><th>Where</th><th>What belongs here</th><th>Ask</th></tr></thead>
+      <tbody>
+      <tr><td><b>Skill</b></td><td>Repeatable steps and criteria</td><td>What stays consistent?</td></tr>
+      <tr><td><b>Agent</b></td><td>Choices informed by results</td><td>What changes each run?</td></tr>
+      <tr><td><b>Person</b></td><td>Judgment or approval</td><td>Who signs off?</td></tr>
+      </tbody>
+    </table>
+    <p class="k">Now your task</p>
+    <label class="fill">Same every time (Skill)<input data-k="a_skill" type="text"></label>
+    <label class="fill">Depends on the result (Agent)<input data-k="a_agent" type="text"></label>
+    <label class="fill">I sign off on (Person)<input data-k="a_person" type="text"></label>
+  </div>
+  <div>
+    <div class="quiz">
+      <h3><span class="qk">Quiz</span>Who owns it?</h3><p class="qi">The recap again, as a larger job. Tap where each piece belongs.</p>
+      <ol>
+        <li data-a="Skill"><div class="qrow"><p class="qq">Use the same order every week: topic, builds, links, next week</p><div class="opts"><button type="button" class="opt">Skill</button><button type="button" class="opt">Agent</button><button type="button" class="opt">Person</button></div></div><p class="fb" hidden data-why="It stays consistent every run."></p></li>
+        <li data-a="Agent"><div class="qrow"><p class="qq">A link is missing: look it up in the session files, or flag it</p><div class="opts"><button type="button" class="opt">Skill</button><button type="button" class="opt">Agent</button><button type="button" class="opt">Person</button></div></div><p class="fb" hidden data-why="It's a choice that depends on what it finds."></p></li>
+        <li data-a="Person"><div class="qrow"><p class="qq">Approve the post before it goes to the WhatsApp group</p><div class="opts"><button type="button" class="opt">Skill</button><button type="button" class="opt">Agent</button><button type="button" class="opt">Person</button></div></div><p class="fb" hidden data-why="Somebody signs off."></p></li>
+        <li data-a="Agent"><div class="qrow"><p class="qq">Pick which demo to lead with, based on what the room reacted to</p><div class="opts"><button type="button" class="opt">Skill</button><button type="button" class="opt">Agent</button><button type="button" class="opt">Person</button></div></div><p class="fb" hidden data-why="It changes each run. Some would keep this with a person, which is a fair call."></p></li>
+      </ol>
+      <p class="score" aria-live="polite"></p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="code" role="tabpanel" aria-labelledby="tb-code" tabindex="-1">
+  <div class="th"><h2>A coding skill</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slides 9–10</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">Pick a small piece of software work you repeat. Three rules: name the task, reference the project files, define a check.</p>
+    <label class="fill">Coding task<input data-k="ctask" type="text"></label>
+    <label class="fill">Skill name <small>lowercase-with-dashes</small><input data-k="cname" type="text"></label>
+    <label class="fill">When does it come up?<input data-k="cwhen" type="text"></label>
+    <label class="fill">Which project files matter?<input data-k="cfiles" type="text"></label>
+    <label class="fill">What should it produce, and how?<input data-k="cmethod" type="text"></label>
+    <label class="fill">How could someone verify it?<input data-k="ccheck" type="text"></label>
+    <label class="fill">What missing input should make the agent stop and ask?<input data-k="cmissing" type="text"></label>
+  </div>
+  <div>
+    <div class="prompt"><div class="ph"><span>Build prompt <em>· Claude Code /skill-creator</em></span><button class="copy" type="button" data-for="p2">Copy</button></div><pre id="p2">Create a project skill for <mark data-v="ctask">[coding task]</mark>. It comes up when <mark data-v="cwhen">[when]</mark>. Use <mark data-v="cfiles">[project files]</mark>. Follow <mark data-v="cmethod">[method]</mark>. If <mark data-v="cmissing">[required input]</mark> is missing, ask for it. Verify the result by <mark data-v="ccheck">[check]</mark>. Save under .claude/skills/<mark data-v="cname">[name]</mark>/SKILL.md and include any required supporting files.</pre></div>
+    <table>
+      <thead><tr><th>Tool</th><th>Start</th><th>Saved in</th></tr></thead>
+      <tbody>
+      <tr><td><b>Claude Code</b></td><td><code>/skill-creator</code></td><td><code>.claude/skills/&lt;name&gt;/</code>; try <code>/&lt;name&gt;</code></td></tr>
+      <tr><td><b>Codex CLI</b></td><td><code>$skill-creator</code></td><td><code>.agents/skills/&lt;name&gt;/</code>; try <code>$&lt;name&gt;</code></td></tr>
+      <tr><td><b>Gemini CLI</b></td><td>"Create a new skill called…"</td><td><code>.gemini/skills/&lt;name&gt;/</code> or <code>.agents/skills/&lt;name&gt;/</code></td></tr>
+      </tbody>
+    </table>
+    <div class="prompt"><div class="ph"><span>Minimal SKILL.md <em>· write it by hand</em></span><button class="copy" type="button" data-for="p3">Copy</button></div><pre id="p3">---
+name: <mark data-v="cname">your-skill</mark>
+description: Use when someone asks for <mark data-v="ctask">[task]</mark>.
+---
+Follow <mark data-v="cmethod">[steps]</mark>. If <mark data-v="cmissing">[input]</mark> is missing, ask for it. Check <mark data-v="ccheck">[result]</mark>.</pre></div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="second" role="tabpanel" aria-labelledby="tb-second" tabindex="-1">
+  <div class="th"><h2>Will another coding agent use it?</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 11</span></div>
+  <div class="cols">
+  <div>
+    <p class="lede">From the project root, copy the skill where Codex looks for it.</p>
+    <div class="prompt"><div class="ph"><span>Terminal</span><button class="copy" type="button" data-for="p4">Copy</button></div><pre id="p4">mkdir -p .agents/skills
+cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre></div>
+    <p class="small">Open Codex in the same project and check that the skill is listed.</p>
+  </div>
+  <div>
+    <div class="three" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><span class="tag">Test 1</span><h3>Complete request</h3><p>Give it the same task in ordinary language. Watch how it selects the skill and checks its work.</p></div>
+      <div class="card"><span class="tag c">Test 2</span><h3>Missing input</h3><p>In a fresh session, remove one required input. Does it stop and ask for <i data-v2="cmissing">it</i>?</p></div>
+    </div>
+    <ul class="checks">
+      <li><input type="checkbox" id="s1"><label for="s1">Codex listed the skill</label></li>
+      <li><input type="checkbox" id="s2"><label for="s2">It picked the skill from an ordinary request</label></li>
+      <li><input type="checkbox" id="s3"><label for="s3">It ran the check</label></li>
+      <li><input type="checkbox" id="s4"><label for="s4">With input missing, it asked instead of guessing</label></li>
+    </ul>
+    <p class="small">If it misses the skill, call it directly with <code>$<span data-v2="cname">YOUR-SKILL</span></code> and note which part worked.</p>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="factory" role="tabpanel" aria-labelledby="tb-factory" tabindex="-1">
+  <div class="th"><h2>Software factory callback</h2><span class="chip">Discuss</span><span class="chip slides">Deck slide 12</span></div>
+  <div class="cols">
+  <div>
+    <div class="card ink"><p class="k" style="color:var(--peach)">Ask the circle</p><p><b>Which part of the software factory would you turn into a skill?</b></p></div>
+    <label class="fill">My answer<input data-k="factory" type="text"></label>
+    <p class="small">New tonight? The Week 30 software factory took an idea through research, specs and tickets to code a person reviews. <a href="https://github.com/AI-Circle-Houston/software-factory" target="_blank" rel="noopener">See it on GitHub</a>.</p>
+  </div>
+  <div>
+    <div class="card mint">
+      <p class="k">Example</p>
+      <p><b>Turning a researched ticket into a spec.</b> The research is already done, and the spec follows the same template every time. That repeatable step is a skill candidate.</p>
+      <p>Approving the change stays with a person.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tab" id="wrap" role="tabpanel" aria-labelledby="tb-wrap" tabindex="-1">
+  <div class="th"><h2>Skill Exchange + wrap up</h2><span class="chip">Share</span><span class="chip slides">Deck slides 13–14</span></div>
+  <div class="cols">
+  <div>
+    <div class="card mint">
+      <p class="k">Skill Exchange</p>
+      <p>What's one AI skill you'd recommend? What do you use it for? Where can someone find it? Built, downloaded or adapted all count.</p>
+      <label class="fill">Skills I heard about tonight<textarea data-k="exchange"></textarea></label>
+    </div>
+    <div class="card">
+      <p class="k">Exit ticket</p>
+      <label class="fill">The task I'll turn into a skill<input data-k="exit_task" type="text"></label>
+      <label class="fill">A rule I usually repeat<input data-k="exit_rule" type="text"></label>
+    </div>
+  </div>
+  <div>
+    <p class="k">What will you turn into a skill?</p>
+    <ol class="steps">
+      <li><b>Pick</b> a recurring task.</li>
+      <li><b>Capture</b> a rule you usually repeat.</li>
+      <li><b>Try it</b> on a fresh input.</li>
+      <li><b>Share</b> what happened in WhatsApp.</li>
+    </ol>
+    <div class="card coral"><p><b>Post in the WhatsApp group:</b> a result, or a link to a skill you'd recommend.</p><p><b>Share it with everyone:</b> <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/issues/new?template=submit-a-skill.yml" target="_blank" rel="noopener">submit your skill</a> or <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/issues/new?template=recommend-a-skill.yml" target="_blank" rel="noopener">recommend one</a>.</p></div>
+    <p class="k">Ready-made skills</p>
+    <p class="small"><a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples" target="_blank" rel="noopener">Nine example skills</a> with ZIPs to upload, and <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange/blob/main/popular-skills.md" target="_blank" rel="noopener">where to find popular skills</a>.</p>
+    <p class="k">Official guides</p>
+    <p class="small"><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude</a> · <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code</a> · <a href="https://developers.openai.com/codex/skills/" target="_blank" rel="noopener">Codex</a> · <a href="https://geminicli.com/docs/cli/tutorials/skills-getting-started/" target="_blank" rel="noopener">Gemini CLI</a></p>
+    <p class="small">Thank you. Startup Circle is next.</p>
+  </div>
+  </div>
+</section>
+
+      <footer class="foot">AI Circle Houston · Week 32 · December 11, 2026 · Mehrab Momin. The weekly recap is a practice example. <a href="https://github.com/AI-Circle-Houston/ai-skills-exchange">Source on GitHub</a>.</footer>
+    </div>
+    <div class="nav"><button type="button" class="prev">← Back</button><span class="keys">← → keys also work</span><button type="button" class="next">Next →</button></div>
+  </main>
+</div>
+<div class="drawer" id="stuck" role="dialog" aria-modal="true" aria-labelledby="stuck-h" hidden>
+  <div class="in">
+    <div class="dh"><h2 id="stuck-h">Stuck?</h2><button type="button" class="x">Close</button></div>
+    <details><summary>I can't think of a task</summary><p>Use the example on step 2. Or think of something you explain to a new teammate more than once: a weekly report, an email reply, a checklist.</p></details>
+    <details><summary>My task is too big</summary><p>Ask: which single step would I want to reuse? Make that the skill.</p></details>
+    <details><summary>I can't find Skill Creator or the Skills menu</summary><p>Menus move. Ask the chat directly: "Create a reusable skill for this workflow." Or check the official guide for your tool on the last step.</p></details>
+    <details><summary>The skill left out my exception</summary><p>Reply: "Add this to the instructions: when [exception], do [action]." Then read it again before saving.</p></details>
+    <details><summary>The tool didn't use my skill</summary><p>Select it directly to test the method. If the method works, the description is the problem: rewrite it in the words people use to ask.</p></details>
+    <details><summary>ChatGPT won't take the ZIP</summary><p>Use Create with chat and paste your prompt instead. That recreates the method; it's a different test than reusing the package.</p></details>
+    <details><summary>Codex doesn't list the skill</summary><p>Check the folder is at .agents/skills/&lt;name&gt;/SKILL.md from the project root, then restart Codex in that folder.</p></details>
+  </div>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var KEY='w32-done', FKEY='w32-fields', done={}, fields={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){done={};}
+  try{fields=JSON.parse(localStorage.getItem(FKEY)||'{}')||{};}catch(e){fields={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+  function saveF(){try{localStorage.setItem(FKEY,JSON.stringify(fields));}catch(e){}}
+  var tabs=[].slice.call(document.querySelectorAll('nav.rail [role=tab]'));
+  var panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'));});
+  var prev=document.querySelector('.nav .prev'), next=document.querySelector('.nav .next');
+  var bar=document.querySelector('.prog i'), count=document.querySelector('.count'), scroller=document.querySelector('.panels');
+  var cur=0;
+  function label(i){return tabs[i].querySelector('.lbl').firstChild.textContent;}
+  function paintDone(){tabs.forEach(function(t){t.classList.toggle('done',!!done[t.getAttribute('aria-controls')]);});}
+  function show(i,focus){
+    if(i<0||i>=tabs.length)return;
+    cur=i;
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[k].hidden=!on;});
+    bar.style.width=((i+1)/tabs.length*100)+'%';
+    count.textContent='Step '+(i+1)+' of '+tabs.length;
+    prev.disabled=i===0;
+    next.textContent=i===tabs.length-1?'Finish ✓':'Next: '+label(i+1)+' →';
+    try{history.replaceState(null,'','#'+panels[i].id);}catch(e){}
+    if(scroller.scrollTop)scroller.scrollTop=0;
+    if(window.innerWidth<=900){window.scrollTo(0,0);tabs[i].scrollIntoView({block:'nearest',inline:'center'});}
+    if(focus)panels[i].focus({preventScroll:true});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i,false);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key, j=-1;
+      if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%tabs.length;
+      else if(k==='ArrowUp'||k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+      else if(k==='Home')j=0;else if(k==='End')j=tabs.length-1;
+      if(j>=0){e.preventDefault();e.stopPropagation();show(j,false);tabs[j].focus();}
+    });
+  });
+  prev.addEventListener('click',function(){show(cur-1,true);});
+  next.addEventListener('click',function(){done[panels[cur].id]=1;save();paintDone();if(cur<tabs.length-1)show(cur+1,true);});
+  var drawer=document.getElementById('stuck'), help=document.querySelector('.help'), last=null;
+  function openHelp(){last=document.activeElement;drawer.hidden=false;drawer.querySelector('.x').focus();}
+  function closeHelp(){drawer.hidden=true;if(last&&last.focus)last.focus();}
+  help.addEventListener('click',openHelp);
+  drawer.querySelector('.x').addEventListener('click',closeHelp);
+  drawer.addEventListener('click',function(e){if(e.target===drawer)closeHelp();});
+  document.addEventListener('keydown',function(e){
+    if(!drawer.hidden){if(e.key==='Escape')closeHelp();return;}
+    var tg=e.target, tag=tg&&tg.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(tg&&tg.isContentEditable)||(tg&&tg.getAttribute&&tg.getAttribute('role')==='tab'))return;
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'){show(cur+1,true);}else if(e.key==='ArrowLeft'){show(cur-1,true);}
+  });
+  function fromHash(){
+    var h=(location.hash||'').slice(1);
+    if(h==='stuck'){openHelp();return;}
+    for(var k=0;k<panels.length;k++){if(panels[k].id===h){show(k,false);return;}}
+    show(0,false);
+  }
+  window.addEventListener('hashchange',fromHash);
+
+  /* live fields -> prompts */
+  var inputs=[].slice.call(document.querySelectorAll('[data-k]'));
+  var marks=[].slice.call(document.querySelectorAll('mark[data-v]'));
+  marks.forEach(function(m){m.setAttribute('data-ph',m.textContent);});
+  var echoes=[].slice.call(document.querySelectorAll('[data-v2]'));
+  echoes.forEach(function(m){m.setAttribute('data-ph',m.textContent);});
+  function paint(){
+    marks.forEach(function(m){var v=(fields[m.getAttribute('data-v')]||'').trim();m.textContent=v||m.getAttribute('data-ph');m.classList.toggle('set',!!v);});
+    echoes.forEach(function(m){var v=(fields[m.getAttribute('data-v2')]||'').trim();m.textContent=v||m.getAttribute('data-ph');});
+  }
+  inputs.forEach(function(el){
+    var k=el.getAttribute('data-k');
+    if(fields[k])el.value=fields[k];
+    el.addEventListener('input',function(){fields[k]=el.value;saveF();paint();});
+  });
+  var EX={task:'the weekly AI Circle recap for WhatsApp',request:'"write this week\'s recap"',input:'rough session notes',steps:'one line on the topic, then what we built, then links, then next week\'s topic',exception:'a link or next week\'s topic is missing',action:'write [NEED: what is missing] instead of guessing',check:'it reads on a phone without scrolling twice and every link works'};
+  document.getElementById('use-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]=EX[k];var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=EX[k];});saveF();paint();});
+  document.getElementById('clear-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]='';var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value='';});saveF();paint();});
+  paint();
+
+  function copyText(t, btn){
+    function ok(){btn.textContent='Copied';btn.classList.add('done');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1800);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var good=false;try{good=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(good)ok();else{var r=document.createRange();r.selectNodeContents(document.getElementById(btn.getAttribute('data-for')));var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected';}}
+    try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback);}else fallback();}catch(e){fallback();}
+  }
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.getAttribute('data-for')).textContent,b);});});
+  document.querySelectorAll('div.quiz').forEach(function(q){
+    var items=q.querySelectorAll('li'),score=q.querySelector('.score');
+    function upd(){var d=q.querySelectorAll('li.answered').length,r=q.querySelectorAll('li.got').length;score.textContent=d===items.length?('You got '+r+' of '+items.length+' on the first try.'):'';}
+    items.forEach(function(li){
+      var fb=li.querySelector('.fb'),first=true;
+      li.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+        if(li.classList.contains('answered'))return;
+        var ok=o.textContent===li.getAttribute('data-a');
+        fb.hidden=false;
+        if(ok){o.classList.add('right');fb.className='fb ok';fb.textContent='Yes. '+fb.getAttribute('data-why');li.classList.add('answered');if(first)li.classList.add('got');upd();}
+        else{o.classList.add('wrong');fb.className='fb no';fb.textContent='Not quite. Try again.';first=false;}
+      });});
+    });
+  });
+  paintDone(); fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Skills Exchange · AI Circle Houston</title>
+<meta name="description" content="Learn to turn a task you repeat into a reusable AI skill in Claude, ChatGPT, Gemini, Claude Code and Codex. Guides, example skills and a community exchange from AI Circle Houston.">
+<style>
+:root{--ink:#2B2160;--cream:#F8F6FC;--teal:#5B44A8;--coral:#E8714F;--peach:#F6B98F;--mint:#EFEAFC;--pale:#DCD4F0;--slate:#5E5A75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--teal)}
+header{background:var(--ink);color:#fff;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+header p.k{color:var(--peach);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+header p.lede{max-width:640px;color:#E4DFF5;margin:0 0 22px}
+.btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;margin:0 8px 8px 0}
+.btn.ghost{background:transparent;border:1px solid #fff}
+main{padding:28px max(5vw,16px) 40px;max-width:1240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--pale);border-radius:12px;padding:16px 18px}
+.card h2{font-size:19px;margin:0 0 6px}
+.card p{margin:0;color:var(--slate);font-size:15px}
+.card a{text-decoration:none}
+.card:hover{border-color:var(--teal)}
+pre{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+h3{margin:28px 0 8px}
+footer{font-size:13px;color:var(--slate);padding:0 max(5vw,16px) 24px}
+</style>
+</head>
+<body>
+<header>
+  <p class="k">AI Circle Houston</p>
+  <h1>Stop prompting. Start giving AI skills.</h1>
+  <p class="lede">Turn a task you repeat into a skill you can reuse in Claude, ChatGPT, Gemini, Claude Code and Codex. Learn the method, grab an example, and share yours with the circle.</p>
+  <a class="btn" href="handout/">Open the interactive handout</a>
+  <a class="btn ghost" href="https://github.com/AI-Circle-Houston/ai-skills-exchange">Browse the repo</a>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/guides"><h2>Guides</h2><p>What a skill is, how to write and test one, and a guide for each tool.</p></a>
+    <a class="card" href="https://github.com/AI-Circle-Houston/ai-skills-exchange/tree/main/examples"><h2>Example skills</h2><p>Nine ready-made skills for business and coding, each with a ZIP to upload.</p></a>
+    <a class="card" href="https://github.com/AI-Circle-Houston/ai-skills-exchange/blob/main/popular-skills.md"><h2>Popular skills</h2><p>Official and community collections, and where to find more.</p></a>
+    <a class="card" href="https://github.com/AI-Circle-Houston/ai-skills-exchange/issues/new?template=submit-a-skill.yml"><h2>Share your skill</h2><p>Paste your SKILL.md in a form. No GitHub experience needed.</p></a>
+  </div>
+  <h3>A skill is a folder with one file</h3>
+<pre>weekly-recap/
+└── SKILL.md
+
+---
+name: weekly-recap
+description: Write the weekly community recap from rough session notes.
+  Use when someone asks for this week's recap or summary post.
+---
+1. One line on the topic.  2. What we built.  3. Links.  4. Next week.
+If a link is missing, write [NEED: link]. Never guess.</pre>
+</main>
+<footer>AI Circle Houston · A weekly meetup at the Ion for people building with AI · MIT licensed</footer>
+</body>
+</html>

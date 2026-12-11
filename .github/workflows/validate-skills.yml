@@ -1,0 +1,28 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check SKILL.md frontmatter and naming
+        run: python3 scripts/validate_skills.py
+      - name: Check downloads are up to date
+        run: |
+          python3 scripts/package_skill.py --all
+          if [ -n "$(git status --porcelain downloads/)" ]; then
+            echo "downloads/ is out of date. Run: python3 scripts/package_skill.py --all"
+            git status --porcelain downloads/
+            exit 1
+          fi
