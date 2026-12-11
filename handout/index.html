@@ -104,6 +104,15 @@ pre mark.set{background:none;color:#fff;padding:0}
 .fill textarea{min-height:64px;resize:vertical}
 .btn{background:#fff;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px;margin:4px 6px 4px 0}
 .btn.solid{background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;border-color:#8E7FD0;color:#E9E4FA}
+.gen{background:var(--ink);border-radius:12px;padding:10px 12px 12px;margin:0 0 10px}
+.gtabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.gtab{background:transparent;color:#D6CFEE;border:1px solid #5B4FA0;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;min-height:32px}
+.gtab.on{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+#gen-out{display:block;width:100%;min-height:300px;resize:vertical;background:#1E1748;color:#fff;border:1px solid #5B4FA0;border-radius:8px;padding:10px 12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#gen-out:focus{outline:2px solid var(--peach);outline-offset:1px}
+.gbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gstate{font-size:13px;color:#D6CFEE}
 .nav{flex:none;height:var(--ftr);border-top:1px solid var(--pale);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px}
 .nav button{border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;min-height:40px}
 .prev{background:#fff;border:1px solid var(--pale);color:var(--ink)}
@@ -182,7 +191,7 @@ html:not(.js) .drawer .x{display:none}
     <div class="panels">
 
 <section class="tab" id="start" role="tabpanel" aria-labelledby="tb-start" tabindex="-1">
-  <div class="th"><h2>Before you start</h2><span class="chip">Set up</span><span class="chip slides">Deck slide 1</span></div>
+  <div class="th"><h2>Before you start</h2><span class="chip">Set up</span><span class="chip slides">Deck slides 1, 3</span></div>
   <div class="cols">
   <div>
     <p class="lede">Open what you'll use. You only need one chat tool; coders can add a coding tool.</p>
@@ -209,10 +218,10 @@ html:not(.js) .drawer .x{display:none}
 </section>
 
 <section class="tab" id="task" role="tabpanel" aria-labelledby="tb-task" tabindex="-1">
-  <div class="th"><h2>Your task</h2><span class="chip m-turn">Your turn</span><span class="chip slides">Deck slides 2–3</span></div>
+  <div class="th"><h2>Your task</h2><span class="chip m-turn">Your turn</span><span class="chip slides">Deck slides 2, 4</span></div>
   <div class="cols">
   <div>
-    <p class="lede">Answer as if you were teaching a new teammate. Your answers fill in the prompts on later steps.</p>
+    <p class="lede">Answer as if you were teaching a new teammate. Your prompt builds on the right as you type.</p>
     <label class="fill">Task <small>What people ask for</small><input id="f-task" data-k="task" type="text"></label>
     <label class="fill">How people ask for it <small>The words they actually use</small><input id="f-request" data-k="request" type="text"></label>
     <label class="fill">Input <small>What you start with</small><input id="f-input" data-k="input" type="text"></label>
@@ -225,10 +234,22 @@ html:not(.js) .drawer .x{display:none}
   <div>
     <div class="card mint">
       <p class="k">The question that starts it</p>
-      <p><b>If someone did this for you tomorrow, what would you check first?</b> Write that down before you open any tool. It becomes your acceptance check.</p>
+      <p><b>If someone did this for you tomorrow, what would you check first?</b> That answer is your acceptance check.</p>
     </div>
-    <div class="card">
-      <p class="k">Example: the weekly recap</p>
+    <div class="gen">
+      <div class="gtabs" role="tablist" aria-label="Output">
+        <button type="button" class="gtab on" data-mode="prompt" role="tab" aria-selected="true">Skill creator prompt</button>
+        <button type="button" class="gtab" data-mode="skill" role="tab" aria-selected="false">SKILL.md draft</button>
+      </div>
+      <textarea id="gen-out" spellcheck="false" aria-label="Your generated prompt"></textarea>
+      <div class="gbar">
+        <button type="button" class="copy" id="gen-copy">Copy</button>
+        <button type="button" class="btn ghost" id="gen-reset">Rebuild from my answers</button>
+        <span class="gstate" id="gen-state" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="small"><b>Refine it before you paste it.</b> This is your draft: edit it right here. Add a sample input, the tone you want, a length limit, or a second exception. Paste the prompt into Claude, ChatGPT or Gemini, or save the SKILL.md draft as a file.</p>
+    <details><summary>See a finished example: the weekly recap</summary>
       <table>
         <tr><td><b>Task</b></td><td>Write the weekly AI Circle recap for WhatsApp</td></tr>
         <tr><td><b>Input</b></td><td>Rough session notes</td></tr>
@@ -237,13 +258,13 @@ html:not(.js) .drawer .x{display:none}
         <tr><td><b>Then</b></td><td>Write [NEED: what is missing] instead of guessing</td></tr>
         <tr><td><b>Check</b></td><td>Readable on a phone; every link works</td></tr>
       </table>
-    </div>
+    </details>
   </div>
   </div>
 </section>
 
 <section class="tab" id="skill" role="tabpanel" aria-labelledby="tb-skill" tabindex="-1">
-  <div class="th"><h2>What is a skill?</h2><span class="chip m-quiz">Watch + quiz</span><span class="chip slides">Deck slide 4</span></div>
+  <div class="th"><h2>What is a skill?</h2><span class="chip m-quiz">Watch + quiz</span><span class="chip slides">Deck slide 5</span></div>
   <div class="cols">
   <div>
     <table>
@@ -272,11 +293,11 @@ html:not(.js) .drawer .x{display:none}
 </section>
 
 <section class="tab" id="build" role="tabpanel" aria-labelledby="tb-build" tabindex="-1">
-  <div class="th"><h2>Build it in chat</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 5</span></div>
+  <div class="th"><h2>Build it in chat</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 6</span></div>
   <div class="cols">
   <div>
-    <p class="lede">Watch it built in Claude, then try your own. Your answers from step 2 are filled in. Orange text is still blank.</p>
-    <div class="prompt"><div class="ph"><span>Skill creator prompt <em>· any chat tool</em></span><button class="copy" type="button" data-for="p1">Copy</button></div><pre id="p1">Help me turn <mark data-v="task">[task]</mark> into a reusable skill. People ask for it by saying <mark data-v="request">[request]</mark>. I start with <mark data-v="input">[input]</mark> and follow <mark data-v="steps">[steps]</mark>. When <mark data-v="exception">[exception]</mark> happens, do <mark data-v="action">[action]</mark>. I accept the result when <mark data-v="check">[check]</mark>. Ask about anything unclear, then show me the instructions and help me save the skill.</pre></div>
+    <p class="lede">Watch it built in Claude, then try your own. This is the prompt you built and refined on step 2. <a href="#task">Edit it there</a>.</p>
+    <div class="prompt"><div class="ph"><span>Skill creator prompt <em>· any chat tool</em></span><button class="copy" type="button" data-for="p1">Copy</button></div><pre id="p1"></pre></div>
     <div class="card coral"><p><b>Before you save:</b> read the instructions it wrote. Find your exception. If it's missing or wrong, fix that line.</p></div>
   </div>
   <div>
@@ -295,7 +316,7 @@ html:not(.js) .drawer .x{display:none}
 </section>
 
 <section class="tab" id="test" role="tabpanel" aria-labelledby="tb-test" tabindex="-1">
-  <div class="th"><h2>Reuse it on fresh work</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 6</span></div>
+  <div class="th"><h2>Reuse it on fresh work</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 7</span></div>
   <div class="cols">
   <div>
     <p class="lede">In the room: the Claude skill ZIP goes into ChatGPT (Plugins → Skills → Add → Upload from your computer). For you: a fresh chat in any tool.</p>
@@ -326,7 +347,7 @@ html:not(.js) .drawer .x{display:none}
 </section>
 
 <section class="tab" id="agent" role="tabpanel" aria-labelledby="tb-agent" tabindex="-1">
-  <div class="th"><h2>Skill, agent, person</h2><span class="chip m-quiz">Discuss + quiz</span><span class="chip slides">Deck slides 7–8</span></div>
+  <div class="th"><h2>Skill, agent, person</h2><span class="chip m-quiz">Discuss + quiz</span><span class="chip slides">Deck slides 8–9</span></div>
   <div class="cols">
   <div>
     <div class="card mint"><p><b>Skill:</b> a reusable method. <b>Agent:</b> pursues a goal and can use skills. What if we gave it responsibility for the larger job?</p></div>
@@ -359,7 +380,7 @@ html:not(.js) .drawer .x{display:none}
 </section>
 
 <section class="tab" id="code" role="tabpanel" aria-labelledby="tb-code" tabindex="-1">
-  <div class="th"><h2>A coding skill</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slides 9–10</span></div>
+  <div class="th"><h2>A coding skill</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slides 10–11</span></div>
   <div class="cols">
   <div>
     <p class="lede">Pick a small piece of software work you repeat. Three rules: name the task, reference the project files, define a check.</p>
@@ -391,7 +412,7 @@ Follow <mark data-v="cmethod">[steps]</mark>. If <mark data-v="cmissing">[input]
 </section>
 
 <section class="tab" id="second" role="tabpanel" aria-labelledby="tb-second" tabindex="-1">
-  <div class="th"><h2>Will another coding agent use it?</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 11</span></div>
+  <div class="th"><h2>Will another coding agent use it?</h2><span class="chip m-demo">Live demo</span><span class="chip slides">Deck slide 12</span></div>
   <div class="cols">
   <div>
     <p class="lede">From the project root, copy the skill where Codex looks for it.</p>
@@ -416,7 +437,7 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
 </section>
 
 <section class="tab" id="factory" role="tabpanel" aria-labelledby="tb-factory" tabindex="-1">
-  <div class="th"><h2>Software factory callback</h2><span class="chip">Discuss</span><span class="chip slides">Deck slide 12</span></div>
+  <div class="th"><h2>Software factory callback</h2><span class="chip">Discuss</span><span class="chip slides">Deck slide 13</span></div>
   <div class="cols">
   <div>
     <div class="card ink"><p class="k" style="color:var(--peach)">Ask the circle</p><p><b>Which part of the software factory would you turn into a skill?</b></p></div>
@@ -434,7 +455,7 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
 </section>
 
 <section class="tab" id="wrap" role="tabpanel" aria-labelledby="tb-wrap" tabindex="-1">
-  <div class="th"><h2>Skill Exchange + wrap up</h2><span class="chip">Share</span><span class="chip slides">Deck slides 13–14</span></div>
+  <div class="th"><h2>Skill Exchange + wrap up</h2><span class="chip">Share</span><span class="chip slides">Deck slides 14–16</span></div>
   <div class="cols">
   <div>
     <div class="card mint">
@@ -557,11 +578,11 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
   inputs.forEach(function(el){
     var k=el.getAttribute('data-k');
     if(fields[k])el.value=fields[k];
-    el.addEventListener('input',function(){fields[k]=el.value;saveF();paint();});
+    el.addEventListener('input',function(){fields[k]=el.value;saveF();paint();if(window.__w32r)window.__w32r();});
   });
   var EX={task:'the weekly AI Circle recap for WhatsApp',request:'"write this week\'s recap"',input:'rough session notes',steps:'one line on the topic, then what we built, then links, then next week\'s topic',exception:'a link or next week\'s topic is missing',action:'write [NEED: what is missing] instead of guessing',check:'it reads on a phone without scrolling twice and every link works'};
-  document.getElementById('use-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]=EX[k];var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=EX[k];});saveF();paint();});
-  document.getElementById('clear-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]='';var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value='';});saveF();paint();});
+  document.getElementById('use-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]=EX[k];var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=EX[k];});saveF();paint();if(window.__w32r)window.__w32r();});
+  document.getElementById('clear-ex').addEventListener('click',function(){Object.keys(EX).forEach(function(k){fields[k]='';var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value='';});saveF();paint();if(window.__w32r)window.__w32r();});
   paint();
 
   function copyText(t, btn){
@@ -569,7 +590,52 @@ cp -R .claude/skills/<mark data-v="cname">YOUR-SKILL</mark> .agents/skills/</pre
     function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();var good=false;try{good=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(good)ok();else{var r=document.createRange();r.selectNodeContents(document.getElementById(btn.getAttribute('data-for')));var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected';}}
     try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback);}else fallback();}catch(e){fallback();}
   }
-  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.getAttribute('data-for')).textContent,b);});});
+  document.querySelectorAll('.copy[data-for]').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.getAttribute('data-for')).textContent,b);});});
+  /* generated prompt / SKILL.md on the task step */
+  var GKEY='w32-gen', gen={mode:'prompt',edited:{prompt:'',skill:''}};
+  try{var g0=JSON.parse(localStorage.getItem(GKEY)||'null');if(g0&&g0.edited)gen=g0;}catch(e){}
+  function saveG(){try{localStorage.setItem(GKEY,JSON.stringify(gen));}catch(e){}}
+  var out=document.getElementById('gen-out'), state=document.getElementById('gen-state');
+  function v(k,ph){var x=(fields[k]||'').trim();return x||ph;}
+  function stepsList(){var raw=(fields.steps||'').trim();if(!raw)return['[step one]','[step two]','[step three]'];
+    var parts=raw.split(/\n|;|,\s*then\s+|\s+then\s+/i).map(function(t){var y=t.replace(/^\s*(\d+[.)]|[-*])\s*/,'').trim();return y.charAt(0).toUpperCase()+y.slice(1);}).filter(Boolean);
+    return parts.length>1?parts:[raw];}
+  function slug(t){var x=(t||'').toLowerCase().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-{2,}/g,'-');return (x||'your-skill').slice(0,64).replace(/-+$/,'');}
+  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+  function build(mode){
+    var st=stepsList();
+    if(mode==='prompt'){
+      return 'Help me turn this into a reusable skill.\n\n'+
+        'Task: '+v('task','[the task]')+'\n'+
+        'People ask for it like this: '+v('request','[the words people use]')+'\n'+
+        'Input I start with: '+v('input','[what I start with]')+'\n\n'+
+        'My steps:\n'+st.map(function(x,i){return (i+1)+'. '+x;}).join('\n')+'\n\n'+
+        'Exception: when '+v('exception','[the case that changes things]')+', '+v('action','[what to do]')+'.\n'+
+        'If required input is missing, ask for it. Don\'t guess.\n'+
+        'I accept the result when: '+v('check','[what I check first]')+'\n\n'+
+        'Ask me about anything unclear first. Then show me the skill\'s name, description and instructions, and help me save it.';
+    }
+    var task=v('task','[the task]');
+    return '---\nname: '+slug(fields.task)+'\n'+
+      'description: '+cap(task)+'. Use when someone asks: "'+v('request','[the words people use]').replace(/^["\u201c\u0027]+|["\u201d\u0027]+$/g,'')+'"\n---\n\n'+
+      '# '+cap(task)+'\n\n## Input\n'+v('input','[what you start with]')+'\n\n## Steps\n'+
+      st.map(function(x,i){return (i+1)+'. '+x;}).join('\n')+'\n\n'+
+      '## Exception\nWhen '+v('exception','[the case that changes things]')+', '+v('action','[what to do]')+'.\n\n'+
+      '## If something is missing\nIf the input is missing or unclear, ask for it. Don\'t guess.\n\n'+
+      '## Check before you finish\n- '+v('check','[what you check first]')+'\n';
+  }
+  function current(mode){return gen.edited[mode]||build(mode);}
+  function render(){
+    out.value=current(gen.mode);
+    state.textContent=gen.edited[gen.mode]?'Edited by you. Answers on the left no longer overwrite it.':'Updates as you type.';
+    document.querySelectorAll('.gtab').forEach(function(b){var on=b.getAttribute('data-mode')===gen.mode;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+    document.getElementById('p1').textContent=current('prompt');
+  }
+  out.addEventListener('input',function(){gen.edited[gen.mode]=out.value;saveG();state.textContent='Edited by you. Answers on the left no longer overwrite it.';document.getElementById('p1').textContent=current('prompt');});
+  document.querySelectorAll('.gtab').forEach(function(b){b.addEventListener('click',function(){gen.mode=b.getAttribute('data-mode');saveG();render();});});
+  document.getElementById('gen-reset').addEventListener('click',function(){gen.edited[gen.mode]='';saveG();render();});
+  document.getElementById('gen-copy').addEventListener('click',function(){copyText(out.value,this);});
+  window.__w32r=render; render();
   document.querySelectorAll('div.quiz').forEach(function(q){
     var items=q.querySelectorAll('li'),score=q.querySelector('.score');
     function upd(){var d=q.querySelectorAll('li.answered').length,r=q.querySelectorAll('li.got').length;score.textContent=d===items.length?('You got '+r+' of '+items.length+' on the first try.'):'';}
